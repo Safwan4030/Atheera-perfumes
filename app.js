@@ -3,26 +3,73 @@ all('.order').forEach(a=>a.href='https://wa.me/message/MPLKNFKMDOM7A1')
 for(const [name,url] of Object.entries({Instagram:'www.instagram.com/atheera.perfumes/',Snapchat:'www.snapchat.com/add/atheeraperfumes',Facebook:'www.facebook.com/search/pages/?q=Atheera%20Perfumes',YouTube:'www.youtube.com/@atheeraperfumes',X:'x.com/atheeraperfumes',TikTok:'www.tiktok.com/@atheera.perfumes'})){
 let a=document.createElement('a');a.innerHTML='<svg aria-hidden="true"><use href="#icon-'+name.toLowerCase()+'"/></svg>'+name;a.href='https://'+url;$('#social').append(a)}
 all('a[href^="https"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
-$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
-$('nav').onclick=()=>{if($('nav').classList.contains('open'))$('#menu').click()}
-const photos=all('.scene img'),dialog=$('dialog'),model=$('#model'),full=$('#full')
-let current=0
-function slide(d){
-current=(current+d+3)%3
-photos.forEach((img,i)=>img.classList.toggle('active',current===i))
-$('.controls span').textContent='0'+(current+1)
-$('.controls i').style.setProperty('--progress',(current+1)*100/3+'%')}
-all('.controls button').forEach((b,i)=>b.onclick=()=>slide(i?1:-1))
-let start
+const photos=all('.scene img'),dialog=$('#viewer'),model=$('#model'),full=$('#full'),drawer=$('#drawer'),body=$('#body')
+const scents=['Oud','Floral','Amber','Citrus'],events=['Everyday','Evening','Gift'],people=['For him','For her','Unisex'],product='Atheera Extrait de Parfum',items=[product,...scents,...events,...people]
+const ico=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
+const tile=i=>'<span class="tile" style="background-position:'+(i%2?100:0)+'% '+(i>1?100:0)+'%"></span>'
+$('.grid').innerHTML=scents.map((n,i)=>'<button data-pref="'+n+'">'+tile(i)+'<span class="caption">'+n+'</span></button>').join('')
+let current=0,start
+const campaigns=[['The Signature Collection','Atheera Perfumes','The one they’ll ask about.','Shop Now'],['Extrait de Parfum','The Golden Bottle','Discover Atheera from every angle.','View in 3D'],['After Dark','Evening Scents','Find a fragrance for your evening.','Explore']]
+function slide(i){
+current=(i+3)%3
+photos.forEach((p,j)=>{p.hidden=current!==j;all('.dots button')[j].setAttribute('aria-current',current===j)})
+$('.hero').classList.toggle('dark',current!==0)
+;['article small','h1','article p','#cta'].forEach((s,j)=>$(s).textContent=campaigns[current][j])
+$('#cta').insertAdjacentHTML('beforeend',ico('arrow'))
+}
+$('.prev').onclick=()=>slide(current-1);$('.next').onclick=()=>slide(current+1)
+all('.dots button').forEach((b,i)=>b.onclick=()=>slide(i))
 $('.hero').ontouchstart=e=>start=e.touches[0].clientX
-$('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>65)slide(dx<0?1:-1)}
-if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches)
-$('.hero').onpointermove=e=>$('.scene').style.transform='translate3d('+12*(e.clientX/innerWidth-.5)+'px,'+10*(e.clientY/innerHeight-.5)+'px,0)'
-photos.forEach((img,index)=>{
-let b=document.createElement('button');b.append(img.cloneNode());$('.photos').append(b)
-b.onclick=()=>{slide(index-current);model.hidden=true;full.src=img.src;full.alt=img.alt;full.style.display='block';dialog.showModal()}})
-$('#close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+$('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>60)slide(current+(dx<0?1:-1))}
+$('#cta').onclick=()=>current===1?$('.view').click():current===2?choose('Evening'):panel('Shop all')
+let bag={},wish=[]
+try{let stored=JSON.parse(localStorage.atheera22);const valid=k=>typeof k==='string'&&k.split(' · ').length===3&&k.split(' · ').every((v,i)=>[['Any scent',...scents],['Anyone',...people],['Any occasion',...events]][i].includes(v));bag=Object.fromEntries(Object.entries(stored.bag).filter(([k,v])=>valid(k)&&Number.isSafeInteger(v)&&v>0));wish=stored.wish.filter(valid)}catch{}
+function sync(){
+let w=$('.utilities b');w.hidden=!wish.length;w.textContent=wish.length
+$('.utilities button:last-child b').textContent=Object.values(bag).reduce((a,b)=>a+b,0)
+try{localStorage.atheera22=JSON.stringify({bag,wish})}catch{}
+}
+sync()
+function show(title,markup){
+$('#drawer h2').textContent=title;body.innerHTML=markup;drawer.scrollTop=0
+if(!drawer.open)drawer.showModal()
+}
+const row=n=>'<button class="item" data-pref="'+n+'">'+(scents.includes(n)?tile(scents.indexOf(n)):'<img src="gold.jpg" alt="">')+'<span>'+n+(n===product?' · 50 ml':'')+'</span>'+ico('chev')+'</button>'
+const option=(group,n,any)=>'<option>'+any+'</option>'+group.map(v=>'<option '+(v===n?'selected':'')+'>'+v+'</option>').join('')
+function choose(n){
+show('Your fragrance','<div class="item"><img src="gold.jpg" alt=""><span>'+product+' · 50 ml</span></div><p class="hint">Select your preferences. We’ll confirm the available scents and price in OMR on WhatsApp.</p>'+[['Scent',scents,'Any scent'],['Shopping for',people,'Anyone'],['Occasion',events,'Any occasion']].map(([label,group,any])=>'<label>'+label+'<select>'+option(group,n,any)+'</select></label>').join('')+'<button class="solid" id="add">Add to bag '+ico('bag')+'</button><button id="save"></button>')
+const key=()=>all('#body select').map(x=>x.value).join(' · ')
+function mark(){let saved=wish.includes(key());$('#save').innerHTML=ico('heart')+(saved?'Remove from wishlist':'Save to wishlist');$('#save').classList.toggle('saved',saved)}
+all('#body select').forEach(s=>s.onchange=mark);mark()
+$('#save').onclick=()=>{let k=key();wish=wish.includes(k)?wish.filter(x=>x!==k):[...wish,k];sync();mark()}
+$('#add').onclick=()=>add(key())
+}
+function add(k){bag[k]=(bag[k]||0)+1;sync();panel('Shopping bag')}
+function panel(name){
+if(name==='Menu'){show(name,$('nav').innerHTML);return}
+if(name==='Shop all'){show(name,row(product)+'<h3>Find your scent</h3>'+scents.map(row).join(''));return}
+if(name==='Shop by scent'||name==='Shop by occasion'){show(name,'<p>Choose a preference for your fragrance request.</p>'+(name==='Shop by scent'?scents:events).map(row).join(''));return}
+if(name==='Search'){
+show(name,'<input type="search" placeholder="Search perfumes, scents or occasions" aria-label="Search perfumes"><div id="results"></div>')
+let input=$('#body input');input.oninput=()=>{let q=input.value.trim().toLowerCase(),terms=['perfume 50 ml signature','woody wood','rose flowers','warm','fresh bergamot','daily work','night','gifting gifts','men male','women female','unisex'];$('#results').innerHTML=items.filter((n,i)=>(n+' '+terms[i]).toLowerCase().includes(q)).map(row).join('')||'<p>No matches. Ask us about a fragrance.</p><a href="https://wa.me/message/MPLKNFKMDOM7A1" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>'};input.oninput();input.focus();return}
+if(name==='Ordering & delivery'){show(name,'<p>Add your preferred scents to the bag, then continue to WhatsApp. Send the message to confirm prices, stock, payment and delivery with Atheera.</p><p>Your request becomes an order only after you confirm it with the team.</p><a href="tel:+96897475784">Call +968 9747 5784</a>');return}
+let cart=name==='Shopping bag',keys=cart?Object.keys(bag):wish
+show(name,(keys.length?keys.map((k,i)=>'<div class="item"><img src="gold.jpg" alt=""><div>'+product+' · 50 ml<p>'+k+'</p><div class="counter">'+(cart?'<button aria-label="Decrease quantity" data-d="-1">−</button>'+bag[k]+'<button aria-label="Increase quantity" data-d="1">+</button>':'<button data-d="add" style="width:auto;padding:4px 8px;font-size:13px">Add to bag</button>')+'<button data-d="remove">Remove</button></div></div></div>').join(''):'<p>Your '+name.toLowerCase()+' is empty.</p>')+'<button class="textlink" data-panel="Shop all">Continue shopping</button>')
+all('.counter').forEach((el,i)=>el.onclick=e=>{let d=e.target.dataset.d,k=keys[i];if(!d)return;if(d==='add')return add(k);if(!cart)wish.splice(i,1);else if(d==='remove'||(bag[k]+=Number(d))<1)delete bag[k];sync();panel(name)})
+if(cart&&keys.length){
+const message='Hello Atheera Perfumes! Please confirm prices in OMR, availability and delivery for:\n'+keys.map(k=>bag[k]+' × '+product+' 50 ml — '+k).join('\n')
+body.insertAdjacentHTML('beforeend','<p class="hint">Prices and delivery will be confirmed in chat.</p><a class="solid" target="_blank" rel="noopener" href="https://wa.me/96897475784?text='+encodeURIComponent(message)+'">Continue to WhatsApp '+ico('wa')+'</a><a class="textlink" target="_blank" rel="noopener" href="https://wa.me/message/MPLKNFKMDOM7A1">Open business chat</a>')
+}}
+document.addEventListener('click',e=>{
+let b=e.target.closest('button,a');if(!b)return
+if(b.dataset.panel)panel(b.dataset.panel)
+if(b.dataset.pref)choose(b.dataset.pref)
+if(b.hasAttribute('data-close'))b.closest('dialog').close()
+if(b.closest('#drawer')&&b.hash==='#contact')drawer.close()
+if(b.classList.contains('view')){drawer.close();full.hidden=true;model.hidden=false;dialog.showModal();angle=0;render();c.focus({preventScroll:true})}
+})
+$('.zoom').onclick=()=>{model.hidden=true;full.hidden=false;dialog.showModal()}
+for(let d of [drawer,dialog])d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
 const c=$('canvas'),g=c.getContext('2d'),tex=photos[1]
 let angle=0,drag=null
 // Revolved bottle profile, orthographic projection with a pitched viewing axis.
@@ -49,12 +96,9 @@ g.fillStyle='rgba(255,239,176,'+(.13*Math.pow(Math.cos(theta*3+angle),14))+')';g
 g.restore()
 }
 tex.addEventListener('load',render)
-all('.view').forEach(b=>b.onclick=()=>{full.style.display='none';model.hidden=false;dialog.showModal();angle=0;render();c.focus({preventScroll:true})})
 c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*6/c.clientWidth;drag=e.clientX;render()}}
 c.onlostpointercapture=()=>drag=null
 function turn(d){angle+=d*.35;render()}
 all('.rotate button').forEach((b,i)=>b.onclick=()=>turn(i?1:-1))
-document.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return
-let d=e.key==='ArrowLeft'?-1:1
-if(dialog.open){if(!model.hidden)turn(d);else{slide(d);full.src=photos[current].src;full.alt=photos[current].alt}}else slide(d)}
+document.onkeydown=e=>{if(drawer.open||!['ArrowLeft','ArrowRight'].includes(e.key))return;let d=e.key==='ArrowLeft'?-1:1;if(dialog.open)turn(d);else slide(current+d)}

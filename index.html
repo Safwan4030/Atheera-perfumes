@@ -9,18 +9,32 @@
 <symbol id="wa" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 3.5 3.5L2 22Z"/><path fill="currentColor" stroke="none" d="M8 6.8q1-.6 1.5.4l1 2.3q.2.4-1 1.7 1.2 2.4 3.8 3.4l1.3-1.5 3 1.4q.4 3-3 3-5.5-1-8-7Q6 8 8 6.8"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M15 5l7 7-7 7"/></symbol>
 <symbol id="cube" viewBox="0 0 24 24"><path d="M12 1 22 6.5V17L12 23 2 17V6.5ZM2 6.5 12 12l10-5.5M12 12v11"/></symbol></defs></svg>
-<main><section id="home" class="hero">
-<div class="scene"><img class="active" src="amber.jpg" alt="Golden Atheera perfume bottle in an amber spotlight"><img src="gold.jpg" alt="Atheera on a sculpted gold tray"><img src="day.jpg" alt="Atheera in sunlight"></div>
-<header><a href="#home" class="brand" aria-label="Atheera Perfumes home"><span class="logo"></span></a>
-<nav><a href="#home">Home</a><a href="#fragrance">Fragrance</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
-<a class="order outline"><svg><use href="#wa"/></svg>Order Now</a><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
-<div class="intro"><div class="label">Extrait de Parfum</div><h1>Atheera<br><em>Perfumes</em></h1>
-<p>The one they’ll ask about.</p>
-<div class="actions"><a class="order primary">Order on WhatsApp <svg><use href="#arrow"/></svg></a><button class="view"><svg><use href="#cube"/></svg>View in 3D</button></div></div>
-<div class="bar"><div class="controls"><button aria-label="Previous photo"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button aria-label="Next photo"><svg><use href="#arrow"/></svg></button><span aria-live="polite">01</span><i></i>03</div><a href="#fragrance">Scroll to explore <svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></a></div>
-</section>
-<section id="fragrance" class="split"><div class="studio"><img src="gold.jpg" alt="Extrait de Parfum with a polished gold cap"></div><div><div class="label">The fragrance</div><h2>Extrait de <em>Parfum</em></h2><p>Clear glass, golden perfume and a sculpted cap. Turn the bottle in 3D to see the details from every angle.</p><button class="view"><svg><use href="#cube"/></svg>Explore in 3D</button><details><summary>How do I order?</summary>Message us on <a class="order">WhatsApp</a> for current prices, availability and delivery options.</details><details><summary>Can you help me choose a scent?</summary>Call <a href="tel:+96897475784">+968 9747 5784</a> and tell us which fragrances you enjoy or who you’re shopping for.</details></div></section>
-<section id="gallery"><div class="label">Gallery</div><h2>Atheera in <em>focus</em></h2><div class="photos"></div></section></main>
-<footer id="contact"><div><div class="label">Contact · Oman</div><h2>Get in <em>touch</em></h2><a href="tel:+96897475784">+968 9747 5784</a><a class="order outline"><svg><use href="#wa"/></svg>Order on WhatsApp</a></div><div><h3>Follow us</h3><div id="social"></div></div></footer>
-<dialog><button id="close" aria-label="Close">×</button><div id="model"><canvas width="700" height="840" aria-label="Rotatable Atheera bottle" tabindex="0"></canvas><div class="rotate"><button aria-label="Turn left">←</button>Drag to rotate<button aria-label="Turn right">→</button></div><a class="order primary">Order on WhatsApp</a></div><img id="full" alt=""></dialog>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 15H3zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.3 12C-2 5 6-1 12 6c6-7 14 0 8.7 6Z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.7"/><path d="m16 16 6 6"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+</defs></svg>
+<div class="announce"><a class="order"><svg><use href="#wa"/></svg>Order directly on WhatsApp <span>·</span> +968 9747 5784</a></div>
+<header><div class="row">
+<div><button class="mobile" data-panel="Menu" aria-label="Menu"><svg><use href="#menu"/></svg></button><button class="find" data-panel="Search" aria-label="Search perfumes"><svg><use href="#search"/></svg><span>Search perfumes</span></button></div>
+<a class="brand" href="#" aria-label="Atheera Perfumes home"><img src="logo.png" alt="Atheera"></a>
+<div class="utilities"><span class="region">🇴🇲 &nbsp; Oman (OMR)</span><button aria-label="Wishlist" data-panel="Wishlist"><svg><use href="#heart"/></svg><b hidden></b></button><button aria-label="Shopping bag" data-panel="Shopping bag"><svg><use href="#bag"/></svg><b>0</b></button></div>
+</div>
+<nav><button data-panel="Shop all">Shop All</button><button data-pref="For him">Men</button><button data-pref="For her">Women</button><button data-pref="Unisex">Unisex</button><button data-panel="Shop by scent">Scent <svg><use href="#chev"/></svg></button><button data-panel="Shop by occasion">Occasion <svg><use href="#chev"/></svg></button><button data-pref="Gift">Gifts</button><button class="view">3D View</button><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero" aria-label="Featured collections">
+<div class="scene"><img src="desert.webp" alt="Atheera perfume on sunlit stone in the dunes" fetchpriority="high"><img hidden src="gold.jpg" alt="Atheera on a sculpted gold tray"><img hidden src="amber.jpg" alt="Atheera in an amber spotlight"></div>
+<article aria-live="polite"><small>The Signature Collection</small><h1>Atheera Perfumes</h1><p>The one they’ll ask about.</p><button class="solid" id="cta">Shop Now <svg><use href="#arrow"/></svg></button></article>
+<button class="prev" aria-label="Previous slide"><svg><use href="#chev"/></svg></button><button class="next" aria-label="Next slide"><svg><use href="#chev"/></svg></button><div class="dots"><button aria-label="Slide 1" aria-current="true"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></div></section>
+<section class="wrap" id="scents"><div class="heading"><h2>Shop by Scent</h2><button data-panel="Shop by scent">View all <svg><use href="#arrow"/></svg></button></div><div class="grid"></div></section>
+<section class="feature wrap" id="product"><button class="zoom" aria-label="Enlarge bottle photo"><img src="gold.jpg" alt="Atheera Extrait de Parfum"></button><div><small>Atheera · 50 ml</small><h2>Extrait de Parfum</h2><p>Choose a scent you love or tell us who you’re shopping for. Our team will confirm fragrance options, availability and pricing in OMR on WhatsApp.</p>
+<div class="line"><button class="solid" data-panel="Shop all">Shop Now <svg><use href="#bag"/></svg></button><button class="view"><svg><use href="#cube"/></svg>View in 3D</button></div></div></section>
+<section class="wrap"><div class="heading"><h2>Shop by Occasion</h2></div><div class="occasions"><button data-pref="Everyday"><img src="day.jpg" alt="">Everyday</button><button data-pref="Evening"><img src="amber.jpg" alt="">Evening</button><button data-pref="Gift"><img src="gold.jpg" alt="">Gifting</button></div></section>
+</main>
+<footer id="contact"><div><img src="logo.png" alt="Atheera"><p>Atheera Perfumes · Oman</p></div><div><h3>Customer care</h3><a class="order">WhatsApp orders ↗</a><a href="tel:+96897475784">+968 9747 5784</a><button data-panel="Ordering & delivery">Ordering &amp; delivery</button></div><div><h3>Follow us</h3><div id="social"></div></div></footer>
+<a class="floating order" aria-label="Chat with Atheera on WhatsApp"><svg><use href="#wa"/></svg></a>
+<dialog id="drawer"><div class="heading"><h2></h2><button aria-label="Close" data-close>×</button></div><div id="body"></div></dialog>
+<dialog id="viewer"><button data-close aria-label="Close">×</button><div id="model"><canvas width="700" height="840" aria-label="Rotatable Atheera bottle" tabindex="0"></canvas><div class="rotate"><button aria-label="Turn left">←</button>Drag to rotate<button aria-label="Turn right">→</button></div><a class="order solid">Order on WhatsApp</a></div><img id="full" src="gold.jpg" alt="Atheera Extrait de Parfum"></dialog>
 <script src="app.js"></script></body></html>
