@@ -9,7 +9,7 @@ const ico=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>'
 const tile=i=>'<span class="tile" style="background-position:'+(i%2?100:0)+'% '+(i>1?100:0)+'%"></span>'
 $('.grid').innerHTML=scents.map((n,i)=>'<button data-pref="'+n+'">'+tile(i)+'<span class="caption">'+n+'</span></button>').join('')
 let current=0,start
-const campaigns=[['The Signature Collection','Atheera Perfumes','The one they’ll ask about.','Shop Now'],['Extrait de Parfum','The Golden Bottle','Discover Atheera from every angle.','View in 3D'],['After Dark','Evening Scents','Find a fragrance for your evening.','Explore']]
+const campaigns=[['The Signature Collection','Atheera Perfumes','scent leaves a legacy','Shop Now'],['Extrait de Parfum','The Golden Bottle','Discover Atheera from every angle.','View in 3D'],['After Dark','Evening Scents','Find a fragrance for your evening.','Explore']]
 function slide(i){
 current=(i+3)%3
 photos.forEach((p,j)=>{p.hidden=current!==j;all('.dots button')[j].setAttribute('aria-current',current===j)})
@@ -61,6 +61,12 @@ $('#add').onclick=()=>add(key())
 }
 function add(k){bag[k]=(bag[k]||0)+1;sync();panel('Shopping bag')}
 function panel(name){
+if(name==='Contact'){
+ show(name,'<p>Talk to Atheera Perfumes about fragrances, orders or delivery.</p><a class="solid" target="_blank" rel="noopener" href="https://wa.me/message/MPLKNFKMDOM7A1">'+ico('wa')+'Chat on WhatsApp</a><a class="item" href="tel:+96897475784">Call +968 9747 5784 '+ico('arrow')+'</a><h3>Visit our stores</h3>')
+ all('.location').forEach(a=>{const link=document.createElement('a');link.className='item';link.href=a.href;link.target='_blank';link.rel='noopener';link.textContent=a.querySelector('.place').textContent+', '+a.querySelector('strong').textContent;link.insertAdjacentHTML('beforeend',ico('arrow'));body.append(link)})
+ body.insertAdjacentHTML('beforeend','<a class="textlink" href="#contact">Follow us on social media</a>')
+ return
+}
 if(name==='Menu'){show(name,$('nav').innerHTML);return}
 if(name==='Shop all'){show(name,row(product)+'<h3>Find your scent</h3>'+scents.map(row).join(''));return}
 if(name==='Shop by scent'||name==='Shop by occasion'){show(name,'<p>Choose a preference for your fragrance request.</p>'+(name==='Shop by scent'?scents:events).map(row).join(''));return}
