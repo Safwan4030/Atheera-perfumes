@@ -75,7 +75,7 @@ if(name==='Shop by scent'||name==='Shop by occasion'){show(name,'<p>Choose a pre
 if(name==='Search'){
 show(name,'<input type="search" placeholder="Search perfumes, scents or occasions" aria-label="Search perfumes"><div id="results"></div>')
 let input=$('#body input');input.oninput=()=>{const normalize=v=>v.toLowerCase().replace(/[إأآ]/g,'ا').replace(/[ًٌٍَُِّْ]/g,'').replace(/ة/g,'ه')
-let q=normalize(input.value.trim()),extra=['عطور اثيرا عطر ٥٠','عود خشبي اخشاب','زهري ورود ورد زهور','عنبر دافئ','حمضيات منعش برغموت','يومي عمل','مساء ليلة سهرة','هدايا هدية','رجالي رجال','نسائي نساء','للجنسين'],terms=['perfume 50 ml signature','woody wood','rose flowers','warm','fresh bergamot','daily work','night','gifting gifts','men male','women female','unisex'];$('#results').innerHTML=items.filter((n,i)=>normalize(n+' '+terms[i]+' '+extra[i]+' '+arabicText[n]).includes(q)).map(row).join('')||'<p>No matches. Ask us about a fragrance.</p><a href="https://wa.me/message/MPLKNFKMDOM7A1" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>';if(arabic)translateTree($('#results'))};input.oninput();input.focus();return}
+let q=normalize(input.value.trim()),extra=['عطور اثيرا عطر ٥٠ ريحة روايح روائح','عود خشبي اخشاب بخور دخون','زهري ورود ورد زهور ياسمين فل','عنبر دافئ','حمضيات منعش برغموت','يومي عمل','مساء ليلة سهرة عرس اعراس','هدايا هدية اهداء','رجالي رجال','نسائي نساء','للجنسين'],terms=['perfume 50 ml signature','woody wood','rose flowers','warm','fresh bergamot','daily work','night','gifting gifts','men male','women female','unisex'];$('#results').innerHTML=items.filter((n,i)=>normalize(n+' '+terms[i]+' '+extra[i]+' '+arabicText[n]).includes(q)).map(row).join('')||'<p>No matches. Ask us about a fragrance.</p><a href="https://wa.me/message/MPLKNFKMDOM7A1" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>';if(arabic)translateTree($('#results'))};input.oninput();input.focus();return}
 if(name==='Ordering & delivery'){show(name,'<p>Add your preferred scents to the bag, then continue to WhatsApp. Send the message to confirm prices, stock, payment and delivery with Atheera.</p><p>Your request becomes an order only after you confirm it with the team.</p><a href="tel:+96897475784">Call +968 9747 5784</a>');return}
 let cart=name==='Shopping bag',keys=cart?Object.keys(bag):wish
 show(name,(keys.length?keys.map((k,i)=>'<div class="item"><img src="gold.jpg" alt=""><div>'+product+' · 50 ml<p>'+k+'</p><div class="counter">'+(cart?'<button aria-label="Decrease quantity" data-d="-1">−</button>'+bag[k]+'<button aria-label="Increase quantity" data-d="1">+</button>':'<button data-d="add" style="width:auto;padding:4px 8px;font-size:13px">Add to bag</button>')+'<button data-d="remove">Remove</button></div></div></div>').join(''):'<p>Your '+name.toLowerCase()+' is empty.</p>')+'<button class="textlink" data-panel="Shop all">Continue shopping</button>')
@@ -134,7 +134,7 @@ document.onkeydown=e=>{if(drawer.open||!['ArrowLeft','ArrowRight'].includes(e.ke
 
 $('#language').onclick=()=>{
  arabic=!arabic
- try{localStorage.setItem('atheeraLanguage',arabic?'ar':'en')}catch{}
+ try{localStorage.setItem('atheeraLanguage',arabic?'ar-OM':'en')}catch{}
  applyLanguage()
 }
 applyLanguage()
