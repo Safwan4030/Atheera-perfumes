@@ -16,11 +16,12 @@ photos.forEach((p,j)=>{p.hidden=current!==j;all('.dots button')[j].setAttribute(
 $('.hero').classList.toggle('dark',current!==0)
 ;['article small','h1','article p','#cta'].forEach((s,j)=>$(s).textContent=campaigns[current][j])
 $('#cta').insertAdjacentHTML('beforeend',ico('arrow'))
+if(arabic)translateTree($('article'))
 }
 $('.prev').onclick=()=>slide(current-1);$('.next').onclick=()=>slide(current+1)
 all('.dots button').forEach((b,i)=>b.onclick=()=>slide(i))
 $('.hero').ontouchstart=e=>start=e.touches[0].clientX
-$('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>60)slide(current+(dx<0?1:-1))}
+$('.hero').ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>60)slide(current+(dx<0?1:-1)*(arabic?-1:1))}
 $('#cta').onclick=()=>current===1?$('.view').click():current===2?choose('Evening'):panel('Shop all')
 let bag={},wish=[],remarks=''
 try{remarks=sessionStorage.getItem('atheeraRemarks')||''}catch{}
@@ -29,7 +30,7 @@ function addRemarks(before,onChange){
  label.className='remarks'
  label.innerHTML='<span>Remarks <span>Optional · for the whole request</span></span><textarea maxlength="450" rows="3" placeholder="Tell us your preferred perfumes, notes or budget…"></textarea>'
  const field=label.querySelector('textarea')
- field.value=remarks
+ field.dir='auto';field.value=remarks
  field.oninput=()=>{
    remarks=field.value
    try{sessionStorage.setItem('atheeraRemarks',remarks)}catch{}
@@ -49,21 +50,22 @@ $('#drawer h2').textContent=title;body.innerHTML=markup;drawer.scrollTop=0
 if(!drawer.open)drawer.showModal()
 }
 const row=n=>'<button class="item" data-pref="'+n+'">'+(scents.includes(n)?tile(scents.indexOf(n)):'<img src="gold.jpg" alt="">')+'<span>'+n+(n===product?' · 50 ml':'')+'</span>'+ico('chev')+'</button>'
-const option=(group,n,any)=>'<option>'+any+'</option>'+group.map(v=>'<option '+(v===n?'selected':'')+'>'+v+'</option>').join('')
+const option=(group,n,any)=>'<option value="'+any+'">'+any+'</option>'+group.map(v=>'<option value="'+v+'" '+(v===n?'selected':'')+'>'+v+'</option>').join('')
 function choose(n){
 show('Your fragrance','<div class="item"><img src="gold.jpg" alt=""><span>'+product+' · 50 ml</span></div><p class="hint">We’ll select fragrance options based on your request and share them with you on WhatsApp.</p>'+[['Scent',scents,'Any scent'],['Shopping for',people,'Anyone'],['Occasion',events,'Any occasion']].map(([label,group,any])=>'<label>'+label+'<select>'+option(group,n,any)+'</select></label>').join('')+'<button class="solid" id="add">Add to bag '+ico('bag')+'</button><button id="save"></button>')
 addRemarks($('#add'))
 const key=()=>all('#body select').map(x=>x.value).join(' · ')
-function mark(){let saved=wish.includes(key());$('#save').innerHTML=ico('heart')+(saved?'Remove from wishlist':'Save to wishlist');$('#save').classList.toggle('saved',saved)}
+function mark(){let saved=wish.includes(key());$('#save').innerHTML=ico('heart')+(saved?'Remove from wishlist':'Save to wishlist');$('#save').classList.toggle('saved',saved);if(arabic)translateTree($('#save'))}
 all('#body select').forEach(s=>s.onchange=mark);mark()
 $('#save').onclick=()=>{let k=key();wish=wish.includes(k)?wish.filter(x=>x!==k):[...wish,k];sync();mark()}
-$('#add').onclick=()=>add(key())
+$('#add').onclick=()=>add(key());if(arabic)translateTree(drawer)
 }
 function add(k){bag[k]=(bag[k]||0)+1;sync();panel('Shopping bag')}
-function panel(name){
+function panel(name){renderPanel(name);if(arabic)translateTree(drawer)}
+function renderPanel(name){
 if(name==='Contact'){
  show(name,'<p>Talk to Atheera Perfumes about fragrances, orders or delivery.</p><a class="solid" target="_blank" rel="noopener" href="https://wa.me/message/MPLKNFKMDOM7A1">'+ico('wa')+'Chat on WhatsApp</a><a class="item" href="tel:+96897475784">Call +968 9747 5784 '+ico('arrow')+'</a><h3>Visit our stores</h3>')
- all('.location').forEach(a=>{const link=document.createElement('a');link.className='item';link.href=a.href;link.target='_blank';link.rel='noopener';link.textContent=a.querySelector('.place').textContent+', '+a.querySelector('strong').textContent;link.insertAdjacentHTML('beforeend',ico('arrow'));body.append(link)})
+ all('.location').forEach(a=>{const link=document.createElement('a');link.className='item';link.href=a.href;link.target='_blank';link.rel='noopener';link.textContent=a.querySelector('.place').textContent+(arabic?'، ':', ')+a.querySelector('strong').textContent;link.insertAdjacentHTML('beforeend',ico('arrow'));body.append(link)})
  body.insertAdjacentHTML('beforeend','<a class="textlink" href="#contact">Follow us on social media</a>')
  return
 }
@@ -72,7 +74,8 @@ if(name==='Shop all'){show(name,row(product)+'<h3>Find your scent</h3>'+scents.m
 if(name==='Shop by scent'||name==='Shop by occasion'){show(name,'<p>Choose a preference for your fragrance request.</p>'+(name==='Shop by scent'?scents:events).map(row).join(''));return}
 if(name==='Search'){
 show(name,'<input type="search" placeholder="Search perfumes, scents or occasions" aria-label="Search perfumes"><div id="results"></div>')
-let input=$('#body input');input.oninput=()=>{let q=input.value.trim().toLowerCase(),terms=['perfume 50 ml signature','woody wood','rose flowers','warm','fresh bergamot','daily work','night','gifting gifts','men male','women female','unisex'];$('#results').innerHTML=items.filter((n,i)=>(n+' '+terms[i]).toLowerCase().includes(q)).map(row).join('')||'<p>No matches. Ask us about a fragrance.</p><a href="https://wa.me/message/MPLKNFKMDOM7A1" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>'};input.oninput();input.focus();return}
+let input=$('#body input');input.oninput=()=>{const normalize=v=>v.toLowerCase().replace(/[إأآ]/g,'ا').replace(/[ًٌٍَُِّْ]/g,'').replace(/ة/g,'ه')
+let q=normalize(input.value.trim()),extra=['عطور اثيرا عطر ٥٠','عود خشبي اخشاب','زهري ورود ورد زهور','عنبر دافئ','حمضيات منعش برغموت','يومي عمل','مساء ليلة سهرة','هدايا هدية','رجالي رجال','نسائي نساء','للجنسين'],terms=['perfume 50 ml signature','woody wood','rose flowers','warm','fresh bergamot','daily work','night','gifting gifts','men male','women female','unisex'];$('#results').innerHTML=items.filter((n,i)=>normalize(n+' '+terms[i]+' '+extra[i]+' '+arabicText[n]).includes(q)).map(row).join('')||'<p>No matches. Ask us about a fragrance.</p><a href="https://wa.me/message/MPLKNFKMDOM7A1" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>';if(arabic)translateTree($('#results'))};input.oninput();input.focus();return}
 if(name==='Ordering & delivery'){show(name,'<p>Add your preferred scents to the bag, then continue to WhatsApp. Send the message to confirm prices, stock, payment and delivery with Atheera.</p><p>Your request becomes an order only after you confirm it with the team.</p><a href="tel:+96897475784">Call +968 9747 5784</a>');return}
 let cart=name==='Shopping bag',keys=cart?Object.keys(bag):wish
 show(name,(keys.length?keys.map((k,i)=>'<div class="item"><img src="gold.jpg" alt=""><div>'+product+' · 50 ml<p>'+k+'</p><div class="counter">'+(cart?'<button aria-label="Decrease quantity" data-d="-1">−</button>'+bag[k]+'<button aria-label="Increase quantity" data-d="1">+</button>':'<button data-d="add" style="width:auto;padding:4px 8px;font-size:13px">Add to bag</button>')+'<button data-d="remove">Remove</button></div></div></div>').join(''):'<p>Your '+name.toLowerCase()+' is empty.</p>')+'<button class="textlink" data-panel="Shop all">Continue shopping</button>')
@@ -80,7 +83,7 @@ all('.counter').forEach((el,i)=>el.onclick=e=>{let d=e.target.dataset.d,k=keys[i
 if(cart&&keys.length){
 body.insertAdjacentHTML('beforeend','<p class="hint" id="quote">We’ll select fragrance options based on your request and confirm prices in OMR on WhatsApp.</p><a class="solid" id="sendRequest" target="_blank" rel="noopener">Continue to WhatsApp '+ico('wa')+'</a><a class="textlink" target="_blank" rel="noopener" href="https://wa.me/message/MPLKNFKMDOM7A1">Open business chat</a>')
 function updateRequest(){
- const message='Hello Atheera Perfumes! Please select fragrance options based on my request.\n\n'+keys.map(k=>bag[k]+' × '+product+' 50 ml — '+k).join('\n')+(remarks.trim()?'\n\nRemarks: '+remarks.trim():'')+'\n\nPlease share the available options, prices in OMR and delivery details. Thank you!'
+ const message=arabic?arabicRequest(keys,bag,remarks):'Hello Atheera Perfumes! Please select fragrance options based on my request.\n\n'+keys.map(k=>bag[k]+' × '+product+' 50 ml — '+k).join('\n')+(remarks.trim()?'\n\nRemarks: '+remarks.trim():'')+'\n\nPlease share the available options, prices in OMR and delivery details. Thank you!'
  $('#sendRequest').href='https://wa.me/96897475784?text='+encodeURIComponent(message)
 }
 addRemarks($('#quote'),updateRequest)
@@ -95,7 +98,7 @@ if(b.closest('#drawer')&&b.hash?.startsWith('#'))drawer.close()
 if(b.classList.contains('view')){drawer.close();full.hidden=true;model.hidden=false;dialog.showModal();angle=0;render();c.focus({preventScroll:true})}
 })
 $('.zoom').onclick=()=>{model.hidden=true;full.hidden=false;dialog.showModal()}
-for(let d of [drawer,dialog])d.onclick=e=>{if(e.target===d&&e.clientX<d.getBoundingClientRect().left)d.close()}
+for(let d of [drawer,dialog])d.onclick=e=>{if(e.target===d&&(e.clientX<d.getBoundingClientRect().left||e.clientX>d.getBoundingClientRect().right))d.close()}
 const c=$('canvas'),g=c.getContext('2d'),tex=photos[1]
 let angle=0,drag=null
 // Revolved bottle profile, orthographic projection with a pitched viewing axis.
@@ -127,4 +130,11 @@ c.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*6/c.clientWidth;drag
 c.onlostpointercapture=()=>drag=null
 function turn(d){angle+=d*.35;render()}
 all('.rotate button').forEach((b,i)=>b.onclick=()=>turn(i?1:-1))
-document.onkeydown=e=>{if(drawer.open||!['ArrowLeft','ArrowRight'].includes(e.key))return;let d=e.key==='ArrowLeft'?-1:1;if(dialog.open)turn(d);else slide(current+d)}
+document.onkeydown=e=>{if(drawer.open||!['ArrowLeft','ArrowRight'].includes(e.key))return;let d=e.key==='ArrowLeft'?-1:1;if(dialog.open)turn(d);else slide(current+d*(arabic?-1:1))}
+
+$('#language').onclick=()=>{
+ arabic=!arabic
+ try{localStorage.setItem('atheeraLanguage',arabic?'ar':'en')}catch{}
+ applyLanguage()
+}
+applyLanguage()

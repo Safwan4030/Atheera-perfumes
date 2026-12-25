@@ -71,3 +71,53 @@ nav>:nth-child(2):before{display:none}
 .benefits{padding:17px 0}.benefits div{flex-direction:column;gap:6px;width:33%;font-size:clamp(11px,3vw,15px);text-align:center}.benefits svg{width:27px;height:26px}
 .floating{width:42px;height:42px;padding:8px;right:9px;bottom:10px}.floating svg{width:26px;height:26px}
 }
+
+@font-face{font-family:Tajawal;src:url(tajawal-arabic-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Tajawal;src:url(tajawal-arabic-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+#language{min-height:38px;padding:0 10px;border:1px solid #8058317d;border-radius:5px;font:14px Poppins,sans-serif;color:#34200c}
+#language[lang=ar]{font:700 17px Tajawal,sans-serif}
+#language:hover{background:#ffffff80}
+header .row>div:first-child{gap:18px}
+a[href^="tel:"]{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] :is(body,h1,h2,h3,.location strong,.grid button,.occasions button,select,input,textarea,button:not(#language),a){font-family:Tajawal,Poppins,sans-serif}
+html[dir=rtl] body{font-size:16px}
+html[dir=rtl] body *{letter-spacing:normal!important}
+html[dir=rtl] :is(h1,h2,h3,.location strong,.caption,nav>*,.solid,.occasions button){font-weight:700}
+html[dir=rtl] .hero:not(.dark) p{font-style:normal}
+html[dir=rtl] nav>*+*:before{left:auto;right:0}
+html[dir=rtl] .benefits div+div{border-left:none;border-right:1px solid #efbd7da8}
+html[dir=rtl] .location .landscape{right:auto;left:0}
+html[dir=rtl] .region{border-right:none;border-left:1px solid #bd9b74;padding:0 0 0 20px}
+html[dir=rtl] #drawer{margin:0 auto 0 0}
+html[dir=rtl] .item{text-align:right}
+html[dir=rtl] :is(.item svg,.counter button:last-child,#body>button[data-panel] svg){margin-left:0;margin-right:auto}
+html[dir=rtl] :is(svg:has(use[href="#arrow"]),.item svg:has(use[href="#chev"])){transform:scaleX(-1)}
+html[dir=rtl] .rotate{direction:ltr}
+html[dir=rtl] .prev{left:auto;right:2%}
+html[dir=rtl] .next{right:auto;left:2%}
+html[dir=rtl] .prev svg{transform:none}
+html[dir=rtl] .next svg{transform:rotate(180deg)}
+html[dir=rtl] .dots{left:9%}
+html[dir=rtl] .hint{font-size:15px}
+html[dir=rtl] .solid{font-size:16px}
+html[dir=rtl] .announce{font-size:14px}
+html[dir=rtl] nav>*{font-size:clamp(13px,1.12vw,19px)}
+html[dir=rtl] .hero:not(.dark) small{font-size:clamp(13px,2.6cqh,20px)}
+@media(min-width:761px){
+ html[dir=rtl] .dark article{margin:0 10% 0 0}
+ html[dir=rtl] .dark .scene img{left:0;right:auto;mask-image:linear-gradient(270deg,transparent,black 30%)}
+}
+@media(max-width:1050px){.find{min-width:auto}}
+@media(max-width:760px){
+ header .row>div:first-child{gap:clamp(6px,2.7vw,13px)!important}
+ #language{padding:0 6px;min-height:32px;font-size:11px}
+ #language[lang=ar]{font-size:15px}
+ html[dir=rtl] .announce{font-size:clamp(11px,3.4vw,15px)}
+ html[dir=rtl] nav>*{font-size:clamp(12px,3.45vw,16px)}
+ html[dir=rtl] .dots{left:12%}
+ html[dir=rtl] .hero:not(.dark) small{font-size:clamp(12px,3.4vw,16px)}
+ html[dir=rtl] .benefits div{font-size:14px}
+ html[dir=rtl] .heading button{font-size:14px}
+ html[dir=rtl] #scents h2{font-size:clamp(22px,6.7vw,30px)}
+}
+@media(max-width:355px){header .row{padding-inline:3%}header .row>div:first-child{gap:6px!important}.row button svg{width:20px}}
